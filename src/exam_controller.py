@@ -61,7 +61,10 @@ class ExamController:
         Returns:
             bool: 是否成功打开页面
         """
-        return self.browser_manager.open_url(url)
+        # 智能处理入口
+        if self.browser_manager.open_url(url) and self.login_handler.smart_enter_exam():
+            return True
+        return False
     
     def answer_single_question(self, question_index: int) -> int:
         """
@@ -172,7 +175,7 @@ class ExamController:
         try:
             # 1. 打开登录页面
             print("📱 正在打开登录页面...")
-            if not self.open_exam_page(login_url):
+            if not self.browser_manager.open_url(login_url):
                 return {"error": "无法打开登录页面"}
             
             # 2. 登录
